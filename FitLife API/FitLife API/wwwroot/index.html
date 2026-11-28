@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitLife Academia</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="msg"></div>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginPage">
+  <div class="login-box">
+    <div class="logo">
+      <h1>FitLife</h1>
+      <p>Sistema Inteligente para Academias</p>
+    </div>
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="Digite seu email">
+    </div>
+    <div class="input-group">
+      <label>Senha</label>
+      <input type="password" id="loginSenha" placeholder="Digite sua senha">
+    </div>
+    <button class="btn" onclick="entrarSistema()">Entrar No Sistema</button>
+    <div class="login-erro" id="loginErro"></div>
+  </div>
+</div>
+
+<!-- SISTEMA -->
+<div class="system" id="system">
+
+  <aside class="sidebar">
+    <h2>FitLife</h2>
+    <ul>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#cadastro">Cadastro</a></li>
+      <li><a href="#checkin">Check-in</a></li>
+      <li><a href="#planos">Planos</a></li>
+      <li><a href="#pagamentos">Pagamentos</a></li>
+      <li><a href="#relatorios">Relatórios</a></li>
+      <li><a href="#" onclick="sair();return false;">Sair</a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard">
+      <div class="header">
+        <h1>Painel Administrativo</h1>
+        <p>Controle Completo Da Academia Em Um Só Lugar.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>Total de Alunos</h3><p id="cTotal">0</p></div>
+        <div class="card"><h3>Alunos Ativos</h3><p id="cAtivos">0</p></div>
+        <div class="card"><h3>Pagamentos Pendentes</h3><p id="cPend">0</p></div>
+        <div class="card"><h3>Faturamento Mensal</h3><p id="cFat">R$ 0,00</p></div>
+      </div>
+    </section>
+
+    <!-- CADASTRO -->
+    <section class="section" id="cadastro">
+      <h2>Cadastro de Aluno</h2>
+      <form onsubmit="return false">
+        <div class="input-group"><label>Nome</label><input type="text" id="alNome" placeholder="Nome completo"></div>
+        <div class="input-group"><label>CPF</label><input type="text" id="alCpf" placeholder="000.000.000-00"></div>
+        <div class="input-group"><label>Telefone</label><input type="text" id="alTel" placeholder="(11) 99999-9999"></div>
+        <div class="input-group"><label>Email</label><input type="email" id="alEmail" placeholder="email@email.com"></div>
+        <div class="input-group"><label>Data de nascimento</label><input type="date" id="alNasc"></div>
+        <div class="input-group"><label>Plano</label><select id="alPlano"></select></div>
+      </form>
+      <br>
+      <button class="btn" onclick="salvarAluno()">Salvar Cadastro</button>
+      <br><br>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>ID</th><th>Nome</th><th>CPF</th><th>Email</th><th>Ativo</th><th>Ações</th></tr></thead>
+          <tbody id="tbAlunos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHECK-IN -->
+    <section class="section" id="checkin">
+      <h2>Check-in na Academia</h2>
+      <form onsubmit="return false">
+        <div class="input-group"><label>ID do aluno</label><input type="number" id="ckAluno" placeholder="Ex.: 13"></div>
+      </form>
+      <br>
+      <button class="btn" onclick="fazerCheckin()">Registrar Check-in</button>
+    </section>
+
+    <!-- PLANOS -->
+    <section class="section" id="planos">
+      <h2>Planos da Academia</h2>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Plano</th><th>Valor</th><th>Duração</th></tr></thead>
+          <tbody id="tbPlanos"></tbody>
+        </table>
+      </div>
+      <br>
+      <button class="btn" onclick="novoPlano()">Adicionar Novo Plano</button>
+    </section>
+
+    <!-- PAGAMENTOS -->
+    <section class="section" id="pagamentos">
+      <h2>Controle de Pagamentos</h2>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>ID</th><th>Aluno</th><th>Valor</th><th>Vencimento</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody id="tbPagamentos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RELATÓRIOS -->
+    <section class="section" id="relatorios">
+      <h2>Relatórios Inteligentes</h2>
+      <div class="report-grid">
+        <div class="report-card"><h3>Alunos Ativos</h3><p id="rAtivos">0</p></div>
+        <div class="report-card"><h3>Plano Mais Escolhido</h3><p id="rPlano">---</p></div>
+        <div class="report-card"><h3>Pagamentos Pendentes</h3><p id="rPend">0</p></div>
+        <div class="report-card"><h3>Faturamento</h3><p id="rFat">R$ 0,00</p></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

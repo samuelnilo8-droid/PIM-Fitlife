@@ -1,0 +1,6 @@
+Login : admin@fitlife.teste
+Senha : Fitlife@123
+
+Site: http://localhost:5220/
+Swagger: http://localhost:5220/swagger/index.html
+
